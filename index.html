@@ -1,0 +1,264 @@
+<!--
+Starter blog (single-file): index.html
+-->
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🖤Blogul PUGULETILO — Starter🖤</title>
+  <meta name="description" content="Un starter simplu pentru blog în HTML/CSS/JS" />
+  <style>
+    :root{
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --radius: 12px;
+      --maxw: 960px;
+    }
+    .dark{ --bg: #071028; --card:#0b1220; --text:#e6eef8; --muted:#9aa9c4; --accent:#60a5fa; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text);}
+    a{color:var(--accent); text-decoration:none}
+    .container{max-width:var(--maxw);margin:36px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:14px;color:var(--muted);font-weight:600}
+
+    .grid{display:grid;grid-template-columns:1fr 300px;gap:24px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.06);padding:18px}
+
+    .post{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .post h2{margin:0 0 8px;font-size:20px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+    .excerpt{color:var(--text);line-height:1.5}
+    .tags{margin-top:8px}
+    .tag{display:inline-block;background:rgba(37,99,235,0.08);padding:6px 8px;border-radius:8px;font-size:12px;margin-right:6px;color:var(--accent)}
+
+    .search{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(2,6,23,0.06);margin-bottom:12px}
+
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr}.brand .logo{width:44px;height:44px}.container{padding:12px}}
+
+    /* post full content (toggle) */
+    .full{display:none;margin-top:12px}
+    .full.show{display:block}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:white;font-weight:600}
+
+    .social-links a{margin:0 6px;font-size:20px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" style="position:absolute;left:-9999px;top:auto;">Sari la conținut</a>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BM</div>
+        <div>
+          <div style="font-weight:800;font-size:18px">🐾Blogul PUGULETILOR🐾</div>
+          <div class="muted" style="font-size:13px">Gânduri, proiecte și experimente</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <nav class="muted">
+          <a href="#">Acasă</a>
+          <a href="#about">Despre</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeBtn" aria-label="Toggle dark mode" style="padding:8px;border-radius:10px;border:0;background:transparent;cursor:pointer">🌙</button>
+      </div>
+    </header>
+
+    <main id="main" class="grid">
+      <section>
+        <input id="search" class="search" placeholder="Caută postări (titlu sau conținut)" />
+
+        <div id="postsArea"></div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>➳DESPRE MINE➳</h3>
+          <p class="muted">BINE ATI VENIT!Eu sunt ANA PUG. Am terminat facultatea de INGINERIE INDUSTRIALA SI ROBOTICA  si in prezent sunt masteranda la facultatea de AUTOMATICA SI CALCULATOARE. Aici pun idei, mini-proiecte, notițe si ganduri personale .</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=100008206563016" target="_blank" aria-label="Facebook">📘</a>
+            <a href="https://www.instagram.com/pugulet1234" target="_blank" aria-label="Instagram">📸</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>➳Etichete populare➳</h4>
+          <div style="margin-top:8px">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Web</span>
+            <span class="tag">Tutorial</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Blogul Meu — construit cu HTML/CSS/JS · <span class="muted">Starter</span>
+    </footer>
+  </div>
+
+  <script>
+const posts = [
+{
+title: "CINE SUNT EU, OARE ?",
+date: "2025-09-03",
+slug: "CINE SUNT EU ?",
+tags: ["biografie","despre-mine"],
+excerpt: "Reflecții și prezentare personală ",
+content: `
+<p>Cred că cel mai greu lucru de pe lumea asta este acela de a te cunoaşte pe tine. Şi cu toate astea, eu cine sunt?</p>
+
+
+<p>Aş putea începe prin a spune că sunt o fiinţă raţională, o fiinţă cu sentimente, fapt ce m-ar deosebi de celelalte animale, pentru că şi omul în esenţa este un animal. Se spune că suntem ceea ce gândim, dar am atât de multe gânduri încât nu mă pot defini cu ajutorul lor. Cu toate că atunci când eram mic îmi doream să fiu balerină sau vreun personaj din desene animate cu superputeri, acum pot să spun că sunt mulţumită cu firea mea, cu felul meu, cu aspectul meu.</p>
+
+
+<p>Eu sunt Ana-Maria şi am aproape 18 ani. Sunt exact cine vreau să fiu. Sunt o fată cu capul pe umeri, rece și cerebrală (după spusele unui prieten), sunt încăpățânată și recunosc asta pentru că vreau să fiu așa. Am avut momente în viață când a trebuit să fiu puternică și să mă încăpățînez ca să pot face față clipelor mai puțin plăcute. Sunt o fată timidă, plină de defecte şi calităţi, lucruri fără de care nu aş mai fi eu. Sunt plină de vise, speranţe, greşeli şi înzestrată cu mult talent. Timpul meu este ca şi un ocean, pe care nu îl putem ţine cu mâinile însă dacă suntem destul de curajoşi putem să facem orice parte mică din timpul nostru să conteze. Aş vrea ca cineva să-şi amintească de mine, vreau să fiu o voce auzită din marea de inimi, nu doar ecoul cuiva care m-a cunoscut. Sunt vorbe mari dar cât timp trăiesc şi îţi doreşti totul e posibil. Viaţa mea este ca un munte însă în timp ce îl urci realizezi că priveliştea a meritat tot efortul.</p>
+
+
+<p>Sunt acea persoană care ştie ce vrea şi ştie că nu trebuie să renunțe la asta, ştie că e dificil să aştepți până totul va fi realitate, pentru că e cu mult mai dificil să regreţi că nu ai încercat!</p>
+
+
+<p>Îmi place matematica, informatica, româna şi fizica. Am cei mai frumoşi şi mai buni profesori din lume. Sunt mândră că i-am întâlnit şi că mă ajută de fiecare dată când îmi este greu sau nu înţeleg.</p>
+
+
+<p>Sunt o fată foarte talentă şi am un dar de la Dumnezeu — pianul. Pasiunea mea pentru pian îşi are începuturile undeva în şcoala primară, când în timpul unei vizite la TVR, pe un coridor întunecos, un pian negru stătea trist într-un colţ, rugându-ne parcă să ne oprim o clipă pentru a ne împărtăşi povestea lui. M-am apropiat, încercând să nu-l deranjez şi i-am atins uşor clapele prăfuite. A fost un moment magic.</p>
+
+
+<p>Cam asta am avut de spus în legătură cu mine, cu cine sunt eu, cine am fost și cine vreau să fiu. Nu ai decât să mă judeci, nu te condamn, dar nu uita că și alţii la rândul lor te judecă, așa că alege să mă crezi originală și sinceră, cerebrală și unică, așa cum și eu te consider pe tine.</p>
+
+
+<p><strong>— Ana‑Maria</strong></p>
+`
+},
+{
+title: "VIATA LA STOMATOLOG",
+date: "2025-09-04",
+slug: "viata-la-stomatolog",
+tags: ["stomatologie","experienta"],
+excerpt: "Povestea mea despre frică, recunoștință și omul care mi-a schimbat viața la cabinetul stomatologic.",
+content: `
+<p>Bună, eu sunt Ana! Am 23 ani când citiți acest articol și azi vreau să vă povestesc cum este viața la stomatolog. De la vârsta de 3 ani am început să am probleme cu dinții de lapte. Mama a hotărât că ar fi bine să începem să îi lucrăm, poate se vor ameliora problemele pe care le aveam. Am avut o doamnă super drăguță până în 2018; atunci dânsa a plecat în altă țară pentru a-și deschide un cabinet. Eram foarte supărată pentru că nu aveam niciun doctor stomatolog și eu aveam dureri îngrozitoare.</p>
+
+
+<p><strong>ZIUA DE 8 IANUARIE 2019 A FOST ZIUA CARE MI-A SCHIMBAT DESTINUL!</strong></p>
+
+
+<p>Atunci am fost la un cabinet — primul cabinet la care am fost când aveam 3 ani — și acolo era o doamnă foarte adorabilă, cu simțul umorului dezvoltat și cu niște mâini de zeiță. Am știut de atunci că mă voi înțelege foarte bine cu această doamnă și că mai târziu o să o consider ca pe o soră mai mare. Din prima zi am știut că este foarte deșteaptă și că are un suflet și o voce care parcă te ademenește să fiți cei mai buni prieteni — latură pe care nu am văzut-o la alți medici. M-a ajutat cu sfaturi, m-a învățat să-mi înving anumite frici, iar când plecam de la dânsa parcă durerile se ștergeau cu buretele.</p>
+
+
+<p>Chiar dacă după proceduri veneam acasă și plângeam, când mergeam la dânsa totul devenea mai ușor; cabinetul meu înfricoșător s-a transformat într-un loc vesel, plin de mirosuri plăcute, pe care îl consider o a doua casă.</p>
+
+
+<p>Îi mulțumesc Domnului că mi-a trimis-o în cale, pentru că dânsa mi-a dăruit o nouă speranță și m-a făcut să mă simt din nou vie. Tot ce sunt astăzi se datorează efortului dânsei. Din cauza unei probleme de sănătate, dinții mei se autodistrug, sunt sensibili și fac carii foarte repede. O să-i fiu veșnic recunoscătoare — uneori îmi spune că sunt "copilul ei de suflet" și atunci inima mea începe să bată de bucurie și ochii mi se umezesc.</p>
+
+
+<p>Pe această cale vreau să-i mulțumesc mult, să-i spun că țin foarte mult la dânsa și să-i spun un mare MULȚUMESC PENTRU TOT! Știu că aceste rânduri sunt doar 20% din ce a făcut pentru mine, dar niciodată nu o să pot să-i mulțumesc așa cum trebuie.</p>
+
+
+<p>Mă închin în fața muncii doamnei doctor! Recunoștința mea nu are margini! ȘI ASTA CU TITLUL "DENTISTUL — O A DOUA MEA CASĂ"</p>
+
+
+<p><strong>— Ana-Maria</strong></p>
+`
+},
+{
+title: "Pianul prietenul meu",
+date: "2025-09-04",
+slug: "pianul-prietenul-meu",
+tags: ["muzică","pian","pasiune"],
+excerpt: "Cum pianul a devenit prietenul meu și o fereastră spre suflet.",
+content: ` 
+<p>Muzica este arta combinării notelor în succesiune și simultan într-o formă plăcută estetic, organizarea ritmică a acestor note și integrarea lor într-o lucrare completă.</p>
+
+
+<p>Pianul este un instrument foarte important și joacă un rol crucial în muzica clasică, jazz, muzica de filme, în televiziune sau în alte genuri muzicale complexe. O mare parte din compozitori sunt și foarte buni pianiști, datorită faptului că claviatura pianului oferă o metodă ușoară a melodicității complexe și un efect armonic foarte bun, astfel pianul fiind folosit și ca instrument pentru compoziții muzicale.</p>
+
+
+<p>Eu sunt Ana-Maria. Sunt o fată retrasă, timidă, foarte sensibilă. Mă apropii greu de oameni, caut mult un prieten, dar atunci când găsesc omul potrivit, îl lipesc de suflet și îi dăruiesc tot ce am: dragoste, ajutor, mângâiere. Și pentru că sunt astfel, Dumnezeu mi-a dat un dar pentru a completa bucățica lipsă din sufletul meu: dragostea pentru muzică.</p>
+
+
+<p>Prin muzică transmit celor ce vor să mă asculte ce simt, le dăruiesc căldură din inima mea. Prin muzică vorbesc, mângâi suflete și exprim doruri nerostite. Aș vrea să vă povestesc în cuvinte nu prea multe iubirea mea pentru muzică — dar nu pentru orice fel de muzică, ci pentru acordurile inconfundabile ale unui instrument desăvârșit: pianul. Dacă ar fi posibil, v-aș cânta pentru a o înțelege mai bine!</p>
+
+
+<p>Pasiunea mea pentru pian își are începuturile undeva în școala primară, când în timpul unei vizite la TVR, pe un coridor întunecos, un pian negru stătea trist într-un colț, rugându-ne parcă să ne oprim o clipă pentru a ne împărtăși povestea lui. M-am apropiat, încercând să nu-l deranjez și i-am atins ușor clapele prăfuite. Acel moment nu-l voi uita nicicând! A fost clipa care m-a legat pentru totdeauna de el. L-am descoperit întâmplător sau mi-a fost trimis în dar?</p>
+
+
+<p>Studiez la acest instrument în jur de cinci ore pe săptămână, descopăr partituri noi care mă fac să tresar și să-mi pună sentimentele în ordine. Am cântat la foarte multe spectacole, iar anul 2019 a fost unul extraordinar, deoarece am luat locul al doilea la Concursul de interpretare instrumental și vocal desfășurat la Școala Gimnazială „Alexandru Ioan Cuza”. Acest rezultat l-am câștigat cu sacrificii, dar a meritat!</p>
+
+
+<p>Ceea ce știu cu certitudine este că atunci când clapele lui îmi dansează sub degete, totul în jur se luminează, iar eu pot vorbi cu cei cunoscuți sau necunoscuți, pot transmite lucruri greu de spus în cuvinte, simțăminte imposibil de exprimat altminteri. Pianul îmi alină suferințele, îmi lipește cioburile sparte ale sufletului, mă face să uit și să iert. Mă înalță spre albastrul cerului, dar mă și coboară către verdele câmpiilor. Aș putea vorbi despre minunăția mea la nesfârșit, dar mă opresc aici, sperând că v-am trezit curiozitatea și veți încerca și voi să descoperiți acest instrument desăvârșit care, așa cum îmi place mie să spun, este o fereastră spre suflet!</p>
+
+
+<p>Am scris aceste rânduri pentru voi, cei îndrăgostiți de muzică, dar mai ales pentru cei ce nu ați descoperit încă fermecătoarea lume a notelor muzicale și încântarea sufletului atunci când pătrunzi tainele acestora. Și pianul știe să vă dezvăluie aceste minunății cel mai bine!</p>
+
+
+<p><strong>— Ana‑Maria</strong></p>
+`
+}
+];
+    const postsArea = document.getElementById('postsArea');
+    const yearSpan = document.getElementById('year');
+    yearSpan.textContent = new Date().getFullYear();
+
+    function renderPosts(list){
+      postsArea.innerHTML = '';
+      list.forEach(p => {
+        const article = document.createElement('article');
+        article.className = 'card post';
+        article.innerHTML = `
+          <h2>${p.title}</h2>
+          <div class="meta">${p.date} • <span class="muted">${p.tags.join(', ')}</span></div>
+          <div class="excerpt">${p.excerpt}</div>
+          <div class="tags">${p.tags.map(t=>`<span class=\"tag\">${t}</span>`).join('')}</div>
+          <div style="margin-top:10px"><a href="#" class="btn read-more" data-slug="${p.slug}">Citește</a></div>
+          <div class="full" id="full-${p.slug}">${p.content}</div>
+        `;
+        postsArea.appendChild(article);
+      });
+    }
+
+    renderPosts(posts);
+
+    document.addEventListener('click', function(e){
+      if(e.target.matches('.read-more')){
+        e.preventDefault();
+        const slug = e.target.dataset.slug;
+        const el = document.getElementById('full-' + slug);
+        if(el){ el.classList.toggle('show'); e.target.textContent = el.classList.contains('show') ? 'Ascunde' : 'Citește'; }
+      }
+    });
+
+    const search = document.getElementById('search');
+    search.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      if(!q){ renderPosts(posts); return; }
+      const filtered = posts.filter(p => (p.title + ' ' + p.excerpt + ' ' + p.content).toLowerCase().includes(q));
+      renderPosts(filtered);
+    });
+
+    const themeBtn = document.getElementById('themeBtn');
+    const userPrefDark = localStorage.getItem('darkMode');
+    if(userPrefDark === '1') document.documentElement.classList.add('dark');
+    themeBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark ? '1' : '0');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
